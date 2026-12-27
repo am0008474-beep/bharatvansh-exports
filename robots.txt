@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://am0008474-beep.github.io/bharatvansh-exports/sitemap.xml

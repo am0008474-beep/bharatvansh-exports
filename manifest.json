@@ -1,0 +1,16 @@
+{
+  "name": "Bharatvansh Exports",
+  "short_name": "Bharatvansh",
+  "description": "Global Indian Agricultural Export House supplying European and international markets. Founded by Ashish Kumar Maurya.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#060B09",
+  "theme_color": "#D4AF37",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

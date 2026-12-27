@@ -17,10 +17,12 @@ import { initMorphHero, TRADE_ROUTES } from "./morph_hero.js";
 const BVE_CONFIG = {
   companyName: "Bharatvansh Exports",
   founder: "Ashish Kumar Maurya",
+  gstin: "09JRQPM8104R1ZL",
+  instagramUrl: "https://www.instagram.com/bharatvanshexports",
   // Replace with your live business email when ready (e.g., "exports@bharatvanshexports.com")
   inquiryEmail: "contact@bharatvanshexports.com",
-  // Replace with your WhatsApp business number in international format, digits only (e.g., "9198XXXXXXXX")
-  whatsappNumber: "",
+  // WhatsApp Business / Trade Desk number (international format, digits only)
+  whatsappNumber: "918090782658",
   // Optional: Paste a free Formspree/Web3Forms endpoint URL to receive automatic emails server-side
   // Example: "https://formspree.io/f/xxxxxxxx"
   formEndpoint: ""
@@ -496,7 +498,8 @@ if (quoteForm) {
       `Target Timeline:   ${timeline || "Flexible / Next Vessel"}`,
       `Notes / Quality:   ${message || "N/A"}`,
       `------------------------------------------------------------`,
-      `Addressed to: ${BVE_CONFIG.founder}, Founder & CEO — ${BVE_CONFIG.companyName}`
+      `Addressed to: ${BVE_CONFIG.founder}, Founder & CEO — ${BVE_CONFIG.companyName}`,
+      `GSTIN: ${BVE_CONFIG.gstin} | WhatsApp: +91 80907 82658`
     ].join("\n");
 
     // If a live Formspree / Web3Forms endpoint is configured, submit automatically

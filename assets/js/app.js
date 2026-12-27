@@ -19,8 +19,8 @@ const BVE_CONFIG = {
   founder: "Ashish Kumar Maurya",
   gstin: "09JRQPM8104R1ZL",
   instagramUrl: "https://www.instagram.com/bharatvanshexports",
-  // Replace with your live business email when ready (e.g., "exports@bharatvanshexports.com")
-  inquiryEmail: "contact@bharatvanshexports.com",
+  // Official Trade Inquiries Email
+  inquiryEmail: "bharatvanshexports.trade@gmail.com",
   // WhatsApp Business / Trade Desk number (international format, digits only)
   whatsappNumber: "918090782658",
   // Optional: Paste a free Formspree/Web3Forms endpoint URL to receive automatic emails server-side
@@ -499,7 +499,7 @@ if (quoteForm) {
       `Notes / Quality:   ${message || "N/A"}`,
       `------------------------------------------------------------`,
       `Addressed to: ${BVE_CONFIG.founder}, Founder & CEO — ${BVE_CONFIG.companyName}`,
-      `GSTIN: ${BVE_CONFIG.gstin} | WhatsApp: +91 80907 82658`
+      `GSTIN: ${BVE_CONFIG.gstin} | Email: ${BVE_CONFIG.inquiryEmail} | WhatsApp: +91 80907 82658`
     ].join("\n");
 
     // If a live Formspree / Web3Forms endpoint is configured, submit automatically

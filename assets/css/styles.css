@@ -1546,9 +1546,16 @@ select.form-control {
   cursor: pointer;
 }
 
-select.form-control option {
+select.form-control option,
+select.form-control optgroup {
   background: #0b1611;
   color: var(--ivory);
+}
+
+select.form-control optgroup {
+  color: var(--gold-bright);
+  font-style: normal;
+  font-weight: 700;
 }
 
 .product-checks {

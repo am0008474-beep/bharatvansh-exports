@@ -459,24 +459,101 @@
                   <input class="form-control" id="q-phone" name="phone" type="tel" placeholder="+31 6 1234 5678" required />
                 </div>
                 <div class="form-group">
-                  <label for="q-country">Destination Country <span class="req">*</span></label>
+                  <label for="q-country">Destination / Trade Country <span class="req">*</span></label>
                   <select class="form-control" id="q-country" name="country" required>
-                    <option value="">Select destination country…</option>
-                    <option value="Netherlands">Netherlands (EU)</option>
-                    <option value="Germany">Germany (EU)</option>
-                    <option value="Belgium">Belgium (EU)</option>
-                    <option value="United Kingdom">United Kingdom</option>
-                    <option value="France">France (EU)</option>
-                    <option value="Italy">Italy (EU)</option>
-                    <option value="Spain">Spain (EU)</option>
-                    <option value="Poland">Poland (EU)</option>
-                    <option value="United Arab Emirates">United Arab Emirates (Dubai)</option>
-                    <option value="Other International Market">Other International Market</option>
+                    <option value="">Select country…</option>
+                    <optgroup label="Primary Hub (Featured)">
+                      <option value="United Arab Emirates (Dubai)">Dubai — United Arab Emirates (UAE)</option>
+                    </optgroup>
+                    <optgroup label="Middle East &amp; GCC">
+                      <option value="Saudi Arabia">Saudi Arabia</option>
+                      <option value="Oman">Oman</option>
+                      <option value="Qatar">Qatar</option>
+                      <option value="Kuwait">Kuwait</option>
+                      <option value="Bahrain">Bahrain</option>
+                      <option value="Jordan">Jordan</option>
+                      <option value="Iraq">Iraq</option>
+                      <option value="Israel">Israel</option>
+                    </optgroup>
+                    <optgroup label="Europe &amp; United Kingdom">
+                      <option value="Netherlands">Netherlands (EU)</option>
+                      <option value="Germany">Germany (EU)</option>
+                      <option value="Belgium">Belgium (EU)</option>
+                      <option value="United Kingdom">United Kingdom</option>
+                      <option value="France">France (EU)</option>
+                      <option value="Italy">Italy (EU)</option>
+                      <option value="Spain">Spain (EU)</option>
+                      <option value="Poland">Poland (EU)</option>
+                      <option value="Portugal">Portugal (EU)</option>
+                      <option value="Greece">Greece (EU)</option>
+                      <option value="Sweden">Sweden (EU)</option>
+                      <option value="Denmark">Denmark (EU)</option>
+                      <option value="Norway">Norway</option>
+                      <option value="Finland">Finland (EU)</option>
+                      <option value="Ireland">Ireland (EU)</option>
+                      <option value="Austria">Austria (EU)</option>
+                      <option value="Switzerland">Switzerland</option>
+                      <option value="Czech Republic">Czech Republic (EU)</option>
+                      <option value="Romania">Romania (EU)</option>
+                      <option value="Hungary">Hungary (EU)</option>
+                      <option value="Russia">Russia</option>
+                    </optgroup>
+                    <optgroup label="South &amp; Southeast Asia">
+                      <option value="Bangladesh">Bangladesh</option>
+                      <option value="Sri Lanka">Sri Lanka</option>
+                      <option value="Nepal">Nepal</option>
+                      <option value="Bhutan">Bhutan</option>
+                      <option value="Maldives">Maldives</option>
+                      <option value="Malaysia">Malaysia</option>
+                      <option value="Singapore">Singapore</option>
+                      <option value="Indonesia">Indonesia</option>
+                      <option value="Vietnam">Vietnam</option>
+                      <option value="Thailand">Thailand</option>
+                      <option value="Philippines">Philippines</option>
+                      <option value="Brunei">Brunei</option>
+                    </optgroup>
+                    <optgroup label="East Asia &amp; Oceania">
+                      <option value="Japan">Japan</option>
+                      <option value="South Korea">South Korea</option>
+                      <option value="Taiwan">Taiwan</option>
+                      <option value="Hong Kong">Hong Kong</option>
+                      <option value="China">China</option>
+                      <option value="Australia">Australia</option>
+                      <option value="New Zealand">New Zealand</option>
+                      <option value="Fiji">Fiji</option>
+                    </optgroup>
+                    <optgroup label="Africa">
+                      <option value="South Africa">South Africa</option>
+                      <option value="Egypt">Egypt</option>
+                      <option value="Kenya">Kenya</option>
+                      <option value="Tanzania">Tanzania</option>
+                      <option value="Nigeria">Nigeria</option>
+                      <option value="Ghana">Ghana</option>
+                      <option value="Mauritius">Mauritius</option>
+                      <option value="Morocco">Morocco</option>
+                      <option value="Ethiopia">Ethiopia</option>
+                      <option value="Uganda">Uganda</option>
+                      <option value="Senegal">Senegal</option>
+                    </optgroup>
+                    <optgroup label="Americas">
+                      <option value="United States">United States (USA)</option>
+                      <option value="Canada">Canada</option>
+                      <option value="Mexico">Mexico</option>
+                      <option value="Brazil">Brazil</option>
+                      <option value="Argentina">Argentina</option>
+                      <option value="Chile">Chile</option>
+                      <option value="Colombia">Colombia</option>
+                      <option value="Trinidad and Tobago">Trinidad &amp; Tobago</option>
+                      <option value="Guyana">Guyana</option>
+                    </optgroup>
+                    <optgroup label="Other">
+                      <option value="Other International Market">Other Country (Specify in Port / Notes)</option>
+                    </optgroup>
                   </select>
                 </div>
                 <div class="form-group">
                   <label for="q-port">Preferred Destination Port / Airport</label>
-                  <input class="form-control" id="q-port" name="port" type="text" placeholder="e.g. Rotterdam / Hamburg / LHR" />
+                  <input class="form-control" id="q-port" name="port" type="text" placeholder="e.g. Jebel Ali / Rotterdam / Hamburg / LHR" />
                 </div>
 
                 <div class="form-group full">

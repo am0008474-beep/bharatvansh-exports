@@ -517,30 +517,39 @@
                 </div>
               </div>
 
+              <!-- Honeypot spam trap (invisible to real buyers) -->
+              <input type="text" name="_honey" id="q-honey" style="display:none" tabindex="-1" autocomplete="off" />
+
               <div class="form-error" id="form-error" role="alert"></div>
 
               <div class="form-submit-row">
-                <span class="form-privacy">Direct B2B inquiry &bull; Instant reference ID generated</span>
-                <button type="submit" class="btn btn-gold">
-                  Generate &amp; Submit Quote Request
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-                </button>
+                <span class="form-privacy">Auto-delivered to Email &amp; ready for WhatsApp &bull; Instant Ref ID</span>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                  <button type="button" id="submit-whatsapp-btn" class="btn btn-emerald">
+                    Send via WhatsApp
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  </button>
+                  <button type="submit" id="submit-email-btn" class="btn btn-gold">
+                    Submit Quote (Email)
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                  </button>
+                </div>
               </div>
             </form>
 
             <!-- Instant Confirmation & 1-Click Dispatch -->
             <div class="quote-success" id="quote-success" aria-live="polite">
               <div class="success-banner">
-                <h4>Quote Brief Prepared</h4>
+                <h4 id="quote-status-title">Quote Request Received</h4>
                 <p>Reference ID: <span class="ref-code" id="quote-ref-id">BVE-2026-0000</span></p>
-                <p style="font-size:0.84rem;color:#c7ddd3;margin-top:6px;">
-                  Your structured quotation request is ready. Dispatch it in one click via Email or WhatsApp, or download the brief for your procurement records.
+                <p id="quote-status-msg" style="font-size:0.84rem;color:#c7ddd3;margin-top:6px;">
+                  Your structured quotation request is ready. Dispatch or follow up directly via WhatsApp or Email below.
                 </p>
               </div>
               <pre class="summary-box" id="quote-summary-text"></pre>
               <div class="dispatch-actions">
-                <a class="btn btn-gold btn-sm" id="dispatch-email" href="#">Send via Email</a>
-                <a class="btn btn-emerald btn-sm" id="dispatch-whatsapp" href="#" target="_blank" rel="noopener">Send via WhatsApp</a>
+                <a class="btn btn-emerald btn-sm" id="dispatch-whatsapp" href="#" target="_blank" rel="noopener">Open in WhatsApp (+91 80907 82658)</a>
+                <a class="btn btn-gold btn-sm" id="dispatch-email" href="#">Open Email App (Copy)</a>
                 <button type="button" class="btn btn-outline btn-sm" id="copy-brief">Copy Summary</button>
                 <button type="button" class="btn btn-outline btn-sm" id="download-brief">Download .TXT</button>
                 <button type="button" class="btn btn-outline btn-sm" id="new-inquiry-btn">New Inquiry</button>

@@ -23,9 +23,9 @@ const BVE_CONFIG = {
   inquiryEmail: "bharatvanshexports.trade@gmail.com",
   // WhatsApp Business / Trade Desk number (international format, digits only)
   whatsappNumber: "918090782658",
-  // Optional: Paste a free Formspree/Web3Forms endpoint URL to receive automatic emails server-side
-  // Example: "https://formspree.io/f/xxxxxxxx"
-  formEndpoint: ""
+  // Official automatic email delivery via FormSubmit (sends straight to company Gmail!)
+  // NOTE: On the very first test submit, click the 1-time "Activate Form" link in your Gmail inbox.
+  formEndpoint: "https://formsubmit.co/ajax/bharatvanshexports.trade@gmail.com"
 };
 
 // ---------------------------------------------------------------------------
@@ -446,102 +446,176 @@ const quoteSuccess = document.getElementById("quote-success");
 const summaryBox = document.getElementById("quote-summary-text");
 const refEl = document.getElementById("quote-ref-id");
 
+const statusTitle = document.getElementById("quote-status-title");
+const statusMsg = document.getElementById("quote-status-msg");
+const submitEmailBtn = document.getElementById("submit-email-btn");
+const submitWaBtn = document.getElementById("submit-whatsapp-btn");
+
 let lastQuoteText = "";
 let lastQuoteSubject = "";
 
-if (quoteForm) {
-  quoteForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (formError) formError.style.display = "none";
+async function handleQuoteSubmission(channel) {
+  if (!quoteForm) return;
+  if (formError) formError.style.display = "none";
 
-    const fullName = document.getElementById("q-name").value.trim();
-    const company = document.getElementById("q-company").value.trim();
-    const email = document.getElementById("q-email").value.trim();
-    const phone = document.getElementById("q-phone").value.trim();
-    const country = document.getElementById("q-country").value;
-    const port = document.getElementById("q-port").value.trim();
-    const volume = document.getElementById("q-volume").value;
-    const incoterm = document.getElementById("q-incoterm").value;
-    const packaging = document.getElementById("q-packaging").value.trim();
-    const timeline = document.getElementById("q-timeline").value.trim();
-    const message = document.getElementById("q-message").value.trim();
-    const selectedProducts = Array.from(
-      quoteForm.querySelectorAll("input[name='products']:checked")
-    ).map((i) => i.value);
+  // Silent bot honeypot check
+  const honey = document.getElementById("q-honey")?.value;
+  if (honey) return;
 
-    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!fullName || !company || !emailValid || !phone || !country || selectedProducts.length === 0) {
-      if (formError) {
-        formError.textContent = "Please complete all required fields (Name, Company, valid Business Email, Phone/WhatsApp, Destination Country, and at least 1 product).";
-        formError.style.display = "block";
-      }
-      return;
+  const fullName = document.getElementById("q-name").value.trim();
+  const company = document.getElementById("q-company").value.trim();
+  const email = document.getElementById("q-email").value.trim();
+  const phone = document.getElementById("q-phone").value.trim();
+  const country = document.getElementById("q-country").value;
+  const port = document.getElementById("q-port").value.trim();
+  const volume = document.getElementById("q-volume").value;
+  const incoterm = document.getElementById("q-incoterm").value;
+  const packaging = document.getElementById("q-packaging").value.trim();
+  const timeline = document.getElementById("q-timeline").value.trim();
+  const message = document.getElementById("q-message").value.trim();
+  const selectedProducts = Array.from(
+    quoteForm.querySelectorAll("input[name='products']:checked")
+  ).map((i) => i.value);
+
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!fullName || !company || !emailValid || !phone || !country || selectedProducts.length === 0) {
+    if (formError) {
+      formError.textContent = "Please complete all required fields (Name, Company, valid Business Email, Phone/WhatsApp, Destination Country, and at least 1 product).";
+      formError.style.display = "block";
     }
+    return;
+  }
 
-    const refId = `BVE-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    const dateStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  const refId = `BVE-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const dateStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 
-    lastQuoteSubject = `Export Quote Inquiry [${refId}] — ${selectedProducts[0]} to ${country}`;
-    lastQuoteText = [
-      `BHARATVANSH EXPORTS — OFFICIAL QUOTE INQUIRY BRIEF`,
-      `Reference ID: ${refId} | Date: ${dateStr}`,
-      `------------------------------------------------------------`,
-      `Importer Name:     ${fullName}`,
-      `Company Name:      ${company}`,
-      `Business Email:    ${email}`,
-      `Phone / WhatsApp:  ${phone}`,
-      `Destination:       ${country}${port ? " (" + port + ")" : ""}`,
-      `Products:          ${selectedProducts.join(", ")}`,
-      `Order Volume:      ${volume}`,
-      `Preferred Term:    ${incoterm}`,
-      `Packaging Spec:    ${packaging || "Standard Export Packing"}`,
-      `Target Timeline:   ${timeline || "Flexible / Next Vessel"}`,
-      `Notes / Quality:   ${message || "N/A"}`,
-      `------------------------------------------------------------`,
-      `Addressed to: ${BVE_CONFIG.founder}, Founder & CEO — ${BVE_CONFIG.companyName}`,
-      `GSTIN: ${BVE_CONFIG.gstin} | Email: ${BVE_CONFIG.inquiryEmail} | WhatsApp: +91 80907 82658`
-    ].join("\n");
+  lastQuoteSubject = `Export Quote Inquiry [${refId}] — ${selectedProducts[0]} to ${country}`;
+  lastQuoteText = [
+    `BHARATVANSH EXPORTS — OFFICIAL QUOTE INQUIRY BRIEF`,
+    `Reference ID: ${refId} | Date: ${dateStr} | Channel: ${channel === "whatsapp" ? "WhatsApp Direct" : "Website Email Form"}`,
+    `------------------------------------------------------------`,
+    `Importer Name:     ${fullName}`,
+    `Company Name:      ${company}`,
+    `Business Email:    ${email}`,
+    `Phone / WhatsApp:  ${phone}`,
+    `Destination:       ${country}${port ? " (" + port + ")" : ""}`,
+    `Products:          ${selectedProducts.join(", ")}`,
+    `Order Volume:      ${volume}`,
+    `Preferred Term:    ${incoterm}`,
+    `Packaging Spec:    ${packaging || "Standard Export Packing"}`,
+    `Target Timeline:   ${timeline || "Flexible / Next Vessel"}`,
+    `Notes / Quality:   ${message || "N/A"}`,
+    `------------------------------------------------------------`,
+    `Addressed to: ${BVE_CONFIG.founder}, Founder & CEO — ${BVE_CONFIG.companyName}`,
+    `GSTIN: ${BVE_CONFIG.gstin} | Email: ${BVE_CONFIG.inquiryEmail} | WhatsApp: +91 80907 82658`
+  ].join("\n");
 
-    // If a live Formspree / Web3Forms endpoint is configured, submit automatically
-    if (BVE_CONFIG.formEndpoint) {
-      try {
-        await fetch(BVE_CONFIG.formEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            refId, fullName, company, email, phone, country, port,
-            products: selectedProducts.join(", "), volume, incoterm, packaging, timeline, message
-          })
-        });
-      } catch (err) {
-        // Gracefully fall through to manual dispatch options below
-      }
-    }
+  const waUrl = `https://wa.me/${BVE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lastQuoteText)}`;
+  const mailUrl = `mailto:${BVE_CONFIG.inquiryEmail}?subject=${encodeURIComponent(lastQuoteSubject)}&body=${encodeURIComponent(lastQuoteText)}`;
 
-    // Store copy locally in browser as backup
+  // If user chose WhatsApp button, open WhatsApp immediately (inside user click gesture so pop-up blockers allow it!)
+  if (channel === "whatsapp") {
+    window.open(waUrl, "_blank", "noopener");
+  }
+
+  // Disable buttons briefly while auto-emailing bharatvanshexports.trade@gmail.com
+  const origEmailLabel = submitEmailBtn ? submitEmailBtn.textContent : "";
+  if (submitEmailBtn) {
+    submitEmailBtn.disabled = true;
+    submitEmailBtn.textContent = "Sending…";
+  }
+  if (submitWaBtn) submitWaBtn.disabled = true;
+
+  let emailDelivered = false;
+  let needsActivation = false;
+  if (BVE_CONFIG.formEndpoint) {
     try {
-      const saved = JSON.parse(localStorage.getItem("bve_inquiries") || "[]");
-      saved.unshift({ refId, dateStr, fullName, company, email, country, products: selectedProducts });
-      localStorage.setItem("bve_inquiries", JSON.stringify(saved.slice(0, 20)));
-    } catch (_) {}
-
-    if (refEl) refEl.textContent = refId;
-    if (summaryBox) summaryBox.textContent = lastQuoteText;
-
-    // Update dispatch buttons
-    const mailBtn = document.getElementById("dispatch-email");
-    if (mailBtn) {
-      mailBtn.href = `mailto:${BVE_CONFIG.inquiryEmail}?subject=${encodeURIComponent(lastQuoteSubject)}&body=${encodeURIComponent(lastQuoteText)}`;
+      const resp = await fetch(BVE_CONFIG.formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: lastQuoteSubject,
+          _template: "table",
+          _captcha: "false",
+          _replyto: email,
+          "Reference ID": refId,
+          "Date": dateStr,
+          "Channel": channel === "whatsapp" ? "WhatsApp + Auto Email Backup" : "Website Email Form",
+          "Importer Name": fullName,
+          "Company Name": company,
+          "Business Email": email,
+          "Phone / WhatsApp": phone,
+          "Destination Country": country,
+          "Preferred Port": port || "Not specified",
+          "Products": selectedProducts.join(", "),
+          "Order Volume": volume,
+          "Preferred Incoterm": incoterm,
+          "Packaging Spec": packaging || "Standard Export Packing",
+          "Target Timeline": timeline || "Flexible / Next Vessel",
+          "Quality / Notes": message || "N/A"
+        })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.ok && (data.success === true || data.success === "true")) {
+        emailDelivered = true;
+      } else if (String(data.message || "").toLowerCase().includes("activat")) {
+        needsActivation = true;
+      }
+    } catch (_) {
+      emailDelivered = false;
     }
-    const waBtn = document.getElementById("dispatch-whatsapp");
-    if (waBtn) {
-      const waTarget = BVE_CONFIG.whatsappNumber ? `https://wa.me/${BVE_CONFIG.whatsappNumber}` : "https://wa.me/";
-      waBtn.href = `${waTarget}?text=${encodeURIComponent(lastQuoteText)}`;
-    }
+  }
 
-    quoteForm.style.display = "none";
-    if (quoteSuccess) quoteSuccess.classList.add("visible");
+  if (submitEmailBtn) {
+    submitEmailBtn.disabled = false;
+    submitEmailBtn.textContent = origEmailLabel || "Submit Quote (Email)";
+  }
+  if (submitWaBtn) submitWaBtn.disabled = false;
+
+  // Save backup locally in browser
+  try {
+    const saved = JSON.parse(localStorage.getItem("bve_inquiries") || "[]");
+    saved.unshift({ refId, dateStr, channel, fullName, company, email, country, products: selectedProducts });
+    localStorage.setItem("bve_inquiries", JSON.stringify(saved.slice(0, 20)));
+  } catch (_) {}
+
+  if (refEl) refEl.textContent = refId;
+  if (summaryBox) summaryBox.textContent = lastQuoteText;
+
+  if (statusTitle && statusMsg) {
+    if (emailDelivered) {
+      statusTitle.textContent = channel === "whatsapp"
+        ? "Quote Sent to Email & Opened in WhatsApp"
+        : "Quote Sent Directly to Export Desk";
+      statusMsg.textContent = `Your inquiry has been delivered automatically to ${BVE_CONFIG.inquiryEmail}. You can also message us immediately on WhatsApp using the button below.`;
+    } else if (needsActivation) {
+      statusTitle.textContent = "Quote Prepared — Send via WhatsApp or Email";
+      statusMsg.textContent = `Automatic email activation is pending for ${BVE_CONFIG.inquiryEmail}. Please click "Open in WhatsApp" or "Open Email App" below to ensure instant delivery.`;
+    } else {
+      statusTitle.textContent = channel === "whatsapp"
+        ? "Quote Ready in WhatsApp"
+        : "Quote Brief Prepared — Confirm Dispatch";
+      statusMsg.textContent = `Auto-email service could not confirm delivery right now. Please tap "Open in WhatsApp" or "Open Email App" below to send your quote immediately to ${BVE_CONFIG.inquiryEmail}.`;
+    }
+  }
+
+  const mailBtn = document.getElementById("dispatch-email");
+  if (mailBtn) mailBtn.href = mailUrl;
+  const waBtn = document.getElementById("dispatch-whatsapp");
+  if (waBtn) waBtn.href = waUrl;
+
+  quoteForm.style.display = "none";
+  if (quoteSuccess) quoteSuccess.classList.add("visible");
+}
+
+if (quoteForm) {
+  quoteForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    handleQuoteSubmission("email");
   });
+}
+if (submitWaBtn) {
+  submitWaBtn.addEventListener("click", () => handleQuoteSubmission("whatsapp"));
 }
 
 document.getElementById("download-brief")?.addEventListener("click", () => {
